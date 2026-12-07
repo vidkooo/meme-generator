@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meme Generator</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+      crossorigin="anonymous"
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="text-center">Meme Generator</h1>
+      <form
+        method="POST"
+        action="{{ url_for('index') }}"
+        enctype="multipart/form-data"
+        class="w-50 mx-auto text-center"
+      >
+        <label for="file" class="form-label">Naloži poljubno sliko</label>
+        <input
+          class="form-control"
+          name="file"
+          type="file"
+          id="file"
+          accept="image/*"
+          required
+        />
+        <label for="zgoraj" class="form-label mb-2">Tekst zgoraj</label>
+        <input type="text" name="zgoraj" class="form-control" id="zgoraj" />
+        <label for="spodaj" class="form-label mb-2">Tekst spodaj</label>
+        <input
+          type="text"
+          name="spodaj"
+          class="form-control mb-4"
+          id="spodaj"
+        />
+        <button type="submit" class="btn-solid theme-primary">Submit</button>
+      </form>
+      {% if error %}
+      <p class="alert alert-danger text-center">{{ error }}</p>
+      {% endif %} {% if output %}
+      <div class="text-center mx-auto mb-4 mt-4">
+        <h3>Generiran Meme</h2>
+        <img
+          src="{{ url_for('result', name=output) }}"
+          alt="Generiran meme"
+          class="img-fluid"
+        />
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>

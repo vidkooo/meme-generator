@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+results/
+.git/
+.gitignore
+Dockerfile
+.dockerignore
